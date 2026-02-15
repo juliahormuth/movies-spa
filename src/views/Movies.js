@@ -1,3 +1,19 @@
+import { MovieItem } from "../components/movieItem/MovieItem";
+import { useMovies } from "../hooks/useMovies";
+import styles from "./Moves.module.css"
+
 export function Movies() {
-    return <h1>Movies page</h1>
+	const movies = useMovies();
+
+    return(
+		<>
+		<section className={styles.movies}>
+			<h1>Filmes populares</h1>
+
+			<div className={styles.moviesList}>
+				{movies.map((movie) => <MovieItem key={movie.id} movie={movie}/>)}
+			</div>
+		</section>
+		</>
+	)
 }
