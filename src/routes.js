@@ -1,7 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Home } from "./views/Home";
-import { Movies } from "./views/Movies";
 import { RootLayout } from "./views/RootLayout";
+import { MovieDetail } from "./views/MovieDetail/MovieDetail";
+import { Movies } from "./views/Movies/Movies";
+
 
 export const routes = createBrowserRouter([
 	{
@@ -17,7 +19,8 @@ export const routes = createBrowserRouter([
 				element: <Movies/>
 			},
 			{
-				path: "/movies"
+				path: "/movies/:id",
+				element: <MovieDetail/>
 			}
 		]
 	}
